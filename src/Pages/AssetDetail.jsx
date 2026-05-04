@@ -1098,7 +1098,6 @@ export default function AssetDetail() {
                 'Ethereum': eIcon,
                 'Tether': tIcon,
                 'BNB': bnIcon,
-                'XRP': xrIcon,
               };
 
               const sections = [
