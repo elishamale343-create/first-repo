@@ -1,6 +1,6 @@
 import React from 'react';
 import Hero from '../components/common/Hero';
-import CryptoList from '../components/crypto/CrypoList';
+import CryptoList from '../components/crypto/CryptoList';
 import AdvancedTrading from '../components/crypto/AdvancedTrading';
 import CoinbaseOne from '../components/crypto/CoinbaseOne';
 import BaseApp from '../components/crypto/BaseApp';
