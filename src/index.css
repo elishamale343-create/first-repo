@@ -1,0 +1,447 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@theme {
+  --font-sans: "Inter", "sans-serif";
+
+  --color-coinbase-blue: #0052FF;
+  --color-coinbase-blue-hover: #0045D8;
+  --color-coinbase-dark: #0A0B0D;
+  --color-coinbase-light: #FFFFFF;
+  --color-coinbase-gray: #5B616E;
+  --color-coinbase-border: #EEF0F3;
+  --color-coinbase-bg: #F5F8FF;
+  --color-coinbase-green: #098551;
+  --color-coinbase-red: #CF2030;
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════
+   AUTH PAGES — pixel-perfect Coinbase sign-in
+   ═══════════════════════════════════════════════════ */
+
+/* Exact bg from Coinbase */
+:root {
+  --cb-bg:        #0A0B0D;
+  --cb-blue:      #3b4662;
+  --cb-blue-h:    #1344D4;
+  --cb-pill:      #1C1C1E;
+  --cb-pill-h:    #2A2A2D;
+  --cb-border:    #3D3F42;
+  --cb-text:      #FFFFFF;
+  --cb-muted:     #8A8D91;
+  --cb-label:     #E8EAED;
+}
+
+/* Full-screen page */
+.signin-page {
+  background-color: var(--cb-bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Header strip */
+.auth-header {
+  background-color: var(--cb-bg);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+}
+
+/* Centered body */
+.signin-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 16px 60px;
+}
+
+/* Narrow form column — 420px max, like Coinbase */
+.signin-card {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* ── Form root ── */
+.auth-form-root {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Title: "Sign in to Coinbase" */
+.auth-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--cb-text);
+  margin: 0 0 10px 0;
+  letter-spacing: -0.3px;
+  line-height: 1.25;
+}
+
+/* Subtitle: "Access all that Coinbase has to offer…" */
+.auth-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #FFFFFF;
+  margin: 0 0 18px 0;
+  line-height: 1.5;
+}
+
+/* Email field wrapper */
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+/* "Email" label */
+.auth-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--cb-label);
+  letter-spacing: 0;
+}
+
+/* Email input */
+.auth-input {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: transparent;
+  border: 1.5px solid var(--cb-border);
+  border-radius: 8px;
+  padding: 11px 14px;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--cb-text);
+  outline: none;
+  transition: border-color 0.15s ease;
+  -webkit-appearance: none;
+}
+
+.auth-input::placeholder {
+  color: #5A5C60;
+  font-size: 15px;
+}
+
+.auth-input:focus {
+  border-color: var(--cb-blue);
+}
+
+/* Continue / primary button */
+.auth-continue-btn {
+  width: 100%;
+  background-color: var(--cb-blue);
+  color: var(--cb-text);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  border-radius: 9999px;
+  padding: 13px 0;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  margin-bottom: 2px;
+  letter-spacing: 0;
+}
+
+.auth-continue-btn:hover {
+  background-color: var(--cb-blue-h);
+}
+
+/* Social section */
+.auth-social-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+/* "or" divider with horizontal lines */
+.auth-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--cb-muted);
+  margin: 4px 0;
+}
+
+.auth-or::before,
+.auth-or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background-color: var(--cb-border);
+}
+
+/* Social pill buttons */
+.auth-social-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  background-color: var(--cb-pill);
+  border: none;
+  border-radius: 9999px;
+  padding: 11px 20px;
+  color: var(--cb-text);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  position: relative;
+  letter-spacing: 0;
+}
+
+.auth-social-btn:hover {
+  background-color: var(--cb-pill-h);
+}
+
+/* Icon container — fixed width so label stays centred */
+.auth-social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+/* Label — centred relative to full button width */
+.auth-social-label {
+  flex: 1;
+  text-align: center;
+  /* offset by icon width so it's visually centred */
+  padding-right: 32px;
+}
+
+/* ── Footer ── */
+.auth-footer-link-row {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.auth-footer-link-text {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--cb-muted);
+}
+
+.auth-footer-link-text a {
+  color: var(--cb-blue);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.auth-footer-link-text a:hover {
+  color: #4a7ff0;
+}
+
+.auth-privacy {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.auth-privacy p {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  color: #4A4C50;
+  line-height: 1.6;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.auth-privacy a {
+  color: #5A6070;
+  text-decoration: underline;
+}
+
+.auth-privacy a:hover {
+  color: var(--cb-muted);
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .signin-body {
+    padding: 24px 20px 48px;
+    align-items: flex-start;
+    padding-top: 40px;
+  }
+
+  .signin-card {
+    max-width: 100%;
+  }
+
+  .auth-title {
+    font-size: 22px;
+    margin-bottom: 18px;
+  }
+
+  .auth-input {
+    font-size: 16px; /* prevent iOS zoom */
+    padding: 13px 14px;
+  }
+
+  .auth-continue-btn {
+    font-size: 16px;
+    padding: 14px 0;
+  }
+
+  .auth-social-btn {
+    font-size: 15px;
+    padding: 13px 18px;
+  }
+}
+
+/* ── Mega Menu Styles ────────────────────────────── */
+.nav-mega-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border-top: 1px solid #f0f0f0;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+  padding: 32px 0; /* Reduced height */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 100;
+}
+
+.nav-item-container:hover .nav-mega-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.mega-menu-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.mega-menu-links {
+  display: grid;
+  grid-template-columns: repeat(2, 280px);
+  gap: 24px; /* Slightly tighter gap */
+  flex: 1;
+}
+
+.mega-menu-item {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 12px;
+  border-radius: 12px;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+
+.mega-menu-item:hover {
+  background: #f4f7ff;
+}
+
+.mega-menu-item h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 2px;
+}
+
+.mega-menu-item p {
+  font-size: 13px;
+  color: #5b616e;
+  line-height: 1.4;
+  font-weight: 400;
+}
+
+.mega-menu-image-container {
+  flex: 0 0 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mega-menu-image {
+  max-width: 100%;
+  height: auto;
+  /* Removed animation and shadow */
+}
+
+.system-update-section { /* Renamed from box, removed background/border */
+  flex: 0 0 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.system-update-tag {
+  color: #0052ff;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+
+.system-update-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: #000;
+  line-height: 1.2;
+}
+
+.system-update-desc {
+  font-size: 14px;
+  color: #5b616e;
+  line-height: 1.6;
+}
+
+.system-update-link {
+  color: #0052ff;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.system-update-link:hover {
+  text-decoration: underline;
+}
+
+/* Base adjustment for Navbar links to handle hover properly */
+.nav-item-container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}

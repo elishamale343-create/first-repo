@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Asset Preview</title>
+    <style>
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px; padding: 20px; }
+        .item { text-align: center; border: 1px solid #ccc; padding: 10px; }
+        img { max-width: 100px; max-height: 100px; display: block; margin: 0 auto 10px; }
+        .svg-container { width: 100px; height: 50px; margin: 0 auto; border: 1px dashed #999; }
+    </style>
+</head>
+<body>
+    <div class="grid" id="container"></div>
+    <script>
+        const assets = [
+            "00570af87d094ef3dac580a7db5ae9af34d5f35991a9b64f7011e6b5b275dca2.png",
+            "1c5430509f726d6f8bf7d112b663199c2effcff95fec87b4c23b763e57106619.png",
+            "3c5b36c70a05bad40eee4f711aeefbb1809169a17db047bf91f1ef45828349e5.png",
+            "4113b082d21cc5fab17fc8f2d19fb996165bcce635e6900f7fc2d57c4ef33ae9.png",
+            "a55046bc53c5de686bf82a2d9d280b006bd8d2aa1f3bbb4eba28f0c69c7597da.png",
+            "b.png", "e.png", "t.png", "bn.png", "xr.png", "us.png", "c.png", "3.png", "4.png",
+            "coinbase.com-0.svg", "coinbase.com-1.svg", "coinbase.com-2.svg", "coinbase.com-3.svg",
+            "coinbase.com-4.svg", "coinbase.com-5.svg", "coinbase.com-6.svg", "coinbase.com-7.svg",
+            "coinbase.com-8.svg", "coinbase.com-9.svg", "coinbase.com-10.svg", "coinbase.com-11.svg",
+            "coinbase.com-12.svg", "coinbase.com-13.svg"
+        ];
+        const container = document.getElementById('container');
+        assets.forEach(asset => {
+            const div = document.createElement('div');
+            div.className = 'item';
+            div.innerHTML = `<h3>${asset}</h3><img src="../src/assets/${asset}" alt="${asset}">`;
+            container.appendChild(div);
+        });
+    </script>
+</body>
+</html>
